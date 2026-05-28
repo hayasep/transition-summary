@@ -1,0 +1,245 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Upcoming Transition Freight Forecast</title></head>
+<body style="margin:0;padding:0;background:#f3f4f6;font-family:Arial,sans-serif;color:#111827;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f4f6;border-collapse:collapse;">
+    <tr><td align="center" style="padding:24px 10px;">
+      <table role="presentation" width="700" cellpadding="0" cellspacing="0" style="width:700px;max-width:100%;border-collapse:collapse;">
+        <tr>
+          <td style="background:#111827;border-radius:18px 18px 0 0;padding:28px 30px;color:#ffffff;font-family:Arial,sans-serif;">
+            <div style="font-size:13px;font-weight:bold;color:#93c5fd;text-transform:uppercase;letter-spacing:.08em;">Upcoming Freight Visibility</div>
+            <div style="font-size:30px;line-height:1.15;font-weight:bold;margin-top:6px;">Transition Forecast</div>
+            <div style="font-size:15px;color:#d1d5db;margin-top:8px;">{{ subtitle }}</div>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="background:#ffffff;padding:20px 24px;border-left:1px solid #e5e7eb;border-right:1px solid #e5e7eb;">
+            <p style="margin:0 0 16px 0;font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#374151;">Good morning team,</p>
+            <p style="margin:0 0 18px 0;font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#374151;">{{ intro_html|safe }}</p>
+
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-bottom:18px;">
+              <tr>
+                <td style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:14px;text-align:center;font-family:Arial,sans-serif;"><div style="font-size:26px;font-weight:bold;color:#1d4ed8;">{{ "{:,}".format(total_cartons) }}</div><div style="font-size:12px;color:#1e40af;font-weight:bold;text-transform:uppercase;">Total Cartons</div></td>
+                <td width="10"></td>
+                <td style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:14px;text-align:center;font-family:Arial,sans-serif;"><div style="font-size:26px;font-weight:bold;color:#15803d;">{{ "{:,}".format(not_pre_tied_total) }}</div><div style="font-size:12px;color:#166534;font-weight:bold;text-transform:uppercase;">Not Pre-Tied Cartons</div></td>
+                <td width="10"></td>
+                <td style="background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:14px;text-align:center;font-family:Arial,sans-serif;"><div style="font-size:26px;font-weight:bold;color:#c2410c;">{{ "{:,}".format(pre_tied_total) }}</div><div style="font-size:12px;color:#9a3412;font-weight:bold;text-transform:uppercase;">Pre-Tied Cartons</div></td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr><td style="background:#ffffff;padding:0 24px 4px 24px;border-left:1px solid #e5e7eb;border-right:1px solid #e5e7eb;">
+          {% for t in trailers %}
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;border-spacing:0;margin:0 0 18px 0;background:#ffffff;border:1px solid #e5e7eb;border-radius:16px;overflow:hidden;">
+            <tr>
+              <td style="padding:18px 20px;background:#ffffff;border-bottom:1px solid #e5e7eb;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                  <tr>
+                    <td style="font-family:Arial,sans-serif;color:#111827;">
+                      <div style="font-size:13px;color:#6b7280;font-weight:bold;text-transform:uppercase;letter-spacing:.05em;">{{ t.date }}, {{ t.day }} • {{ t.type }}</div>
+                      <div style="font-size:22px;font-weight:bold;margin-top:4px;">{{ t.headline }}</div>
+                      <div style="font-size:13px;color:#6b7280;margin-top:4px;">{{ t.trailer }}</div>
+                    </td>
+                    <td align="right" style="vertical-align:top;">
+                      <span style="display:inline-block;background:{{ t.impact_style.bg }};color:{{ t.impact_style.color }};border:1px solid {{ t.impact_style.border }};border-radius:999px;padding:6px 10px;font-family:Arial,sans-serif;font-size:12px;font-weight:bold;">{{ t.impact }}</span>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td style="padding:16px 20px;">
+              {% set trailer_not_pre_tied = namespace(cartons=0) %}
+              {% set trailer_pre_tied = namespace(cartons=0) %}
+              {% for section in t.sections %}
+                {% if section.label == "Not Pre-Tied" %}
+                  {% set trailer_not_pre_tied.cartons = section.cartons %}
+                {% elif section.label == "Pre-Tied" %}
+                  {% set trailer_pre_tied.cartons = section.cartons %}
+                {% endif %}
+              {% endfor %}
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-bottom:14px;">
+                <tr>
+                  <td width="31%" style="padding:10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;text-align:center;">
+                    <div style="font-size:20px;font-weight:bold;color:#1d4ed8;">{{ "{:,}".format(t.cartons) }}</div>
+                    <div style="font-size:11px;color:#1e40af;font-weight:bold;text-transform:uppercase;">Total Cartons</div>
+                  </td>
+                  <td width="3%"></td>
+                  <td width="31%" style="padding:10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;text-align:center;">
+                    <div style="font-size:20px;font-weight:bold;color:#15803d;">{{ "{:,}".format(trailer_not_pre_tied.cartons) }}</div>
+                    <div style="font-size:11px;color:#166534;font-weight:bold;text-transform:uppercase;">Not Pre-Tied Cartons</div>
+                  </td>
+                  <td width="3%"></td>
+                  <td width="31%" style="padding:10px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;text-align:center;">
+                    <div style="font-size:20px;font-weight:bold;color:#c2410c;">{{ "{:,}".format(trailer_pre_tied.cartons) }}</div>
+                    <div style="font-size:11px;color:#9a3412;font-weight:bold;text-transform:uppercase;">Pre-Tied Cartons</div>
+                  </td>
+                </tr>
+              </table>
+
+              {% for section in t.sections %}
+              <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;margin-bottom:14px;">
+                <tr style="background:#f9fafb;">
+                  <th align="left" colspan="4" style="padding:10px 10px;font-size:12px;color:#111827;text-transform:uppercase;letter-spacing:.04em;">
+                    {{ section.label }} — {{ "{:,}".format(section.cartons) }} cartons
+                  </th>
+                </tr>
+                <tr style="background:#ffffff;">
+                  <th align="left" style="padding:9px 10px;font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;">Top Areas</th>
+                  <th align="right" style="padding:9px 10px;font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;">Cartons</th>
+                  <th align="right" style="padding:9px 10px;font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;">Eaches</th>
+                  <th align="right" style="padding:9px 10px;font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;">Repack</th>
+                </tr>
+                {% for r in section.rows %}
+                <tr>
+                  <td style="padding:9px 10px;border-bottom:1px solid #eef2f7;font-size:13px;font-weight:bold;">{{ r.area }}</td>
+                  <td style="padding:9px 10px;border-bottom:1px solid #eef2f7;font-size:13px;text-align:right;">{{ "{:,}".format(r.cartons) }}</td>
+                  <td style="padding:9px 10px;border-bottom:1px solid #eef2f7;font-size:13px;text-align:right;">{{ "{:,}".format(r.eaches) }}</td>
+                  <td style="padding:9px 10px;border-bottom:1px solid #eef2f7;font-size:13px;text-align:right;">{{ "{:,}".format(r.repack) }}</td>
+                </tr>
+                {% endfor %}
+              </table>
+              {% endfor %}
+            </td></tr>
+          </table>
+          {% endfor %}
+        </td></tr>
+
+        <tr><td style="background:#ffffff;padding:0 24px 24px 24px;border-left:1px solid #e5e7eb;border-right:1px solid #e5e7eb;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;border-spacing:0;background:#ffffff;border:1px solid #e5e7eb;border-radius:16px;overflow:hidden;">
+            <tr>
+              <td style="padding:18px 20px;border-bottom:1px solid #e5e7eb;">
+                <div style="font-size:20px;font-weight:bold;color:#111827;">Incoming Freight by Day</div>
+                <div style="font-size:13px;color:#6b7280;margin-top:4px;">Shows which trailer day has the most combined transition freight.</div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                  <tr style="background:#f9fafb;">
+                    <th align="left" style="padding:10px 12px;font-size:11px;color:#6b7280;text-transform:uppercase;">Day / Trailer</th>
+                    <th align="right" style="padding:10px 12px;font-size:11px;color:#6b7280;text-transform:uppercase;">Not Pre-Tied</th>
+                    <th align="right" style="padding:10px 12px;font-size:11px;color:#6b7280;text-transform:uppercase;">Pre-Tied</th>
+                    <th align="right" style="padding:10px 12px;font-size:11px;color:#6b7280;text-transform:uppercase;">Total</th>
+                  </tr>
+                  {% for r in day_rows %}
+                  {% set width = ((r.total_cartons / max_day_cartons) * 100)|round|int %}
+                  <tr>
+                    <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;font-size:14px;font-weight:bold;">
+                      {{ r.day_label }} • {{ r.type }}<br>
+                      <span style="font-size:12px;color:#6b7280;font-weight:normal;">{{ r.trailer }}</span>
+                    </td>
+                    <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;font-size:14px;text-align:right;">{{ "{:,}".format(r.not_pre_tied_cartons) }}</td>
+                    <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;font-size:14px;text-align:right;">{{ "{:,}".format(r.pre_tied_cartons) }}</td>
+                    <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;font-size:14px;text-align:right;font-weight:bold;">{{ "{:,}".format(r.total_cartons) }}</td>
+                  </tr>
+                  <tr><td colspan="4" style="padding:0 12px 12px 12px;border-bottom:1px solid #e5e7eb;">
+                    <table width="100%" cellpadding="0" cellspacing="0"><tr><td style="background:#e5e7eb;border-radius:999px;height:10px;">
+                      <div style="background:#111827;height:10px;border-radius:999px;width:{{ width }}%;font-size:0;">&nbsp;</div>
+                    </td></tr></table>
+                  </td></tr>
+                  {% endfor %}
+                </table>
+              </td>
+            </tr>
+          </table>
+        </td></tr>
+
+        <tr><td style="background:#ffffff;padding:0 24px 24px 24px;border-left:1px solid #e5e7eb;border-right:1px solid #e5e7eb;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;border-spacing:0;background:#ffffff;border:1px solid #e5e7eb;border-radius:16px;overflow:hidden;">
+            <tr>
+              <td style="padding:18px 20px;border-bottom:1px solid #e5e7eb;">
+                <div style="font-size:20px;font-weight:bold;color:#111827;">Top Not Pre-Tied Impact Areas</div>
+                <div style="font-size:13px;color:#6b7280;margin-top:4px;">Ranked by full case cartons.</div>
+              </td>
+            </tr>
+            <tr><td>
+              <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                <tr style="background:#f9fafb;">
+                  <th align="left" style="padding:10px 12px;font-size:11px;color:#6b7280;text-transform:uppercase;">Area</th>
+                  <th align="right" style="padding:10px 12px;font-size:11px;color:#6b7280;text-transform:uppercase;">Cartons</th>
+                  <th align="right" style="padding:10px 12px;font-size:11px;color:#6b7280;text-transform:uppercase;">Eaches</th>
+                  <th align="right" style="padding:10px 12px;font-size:11px;color:#6b7280;text-transform:uppercase;">Repack</th>
+                </tr>
+                {% for r in not_pre_tied_rows %}
+                {% set width = ((r.cartons / max_not_pre_tied_cartons) * 100)|round|int %}
+                <tr>
+                  <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;font-size:14px;font-weight:bold;">{{ r.area }}</td>
+                  <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;font-size:14px;text-align:right;">{{ "{:,}".format(r.cartons) }}</td>
+                  <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;font-size:14px;text-align:right;">{{ "{:,}".format(r.eaches) }}</td>
+                  <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;font-size:14px;text-align:right;">{{ "{:,}".format(r.repack) }}</td>
+                </tr>
+                <tr><td colspan="4" style="padding:0 12px 10px 12px;border-bottom:1px solid #e5e7eb;">
+                  <table width="100%" cellpadding="0" cellspacing="0"><tr><td style="background:#e5e7eb;border-radius:999px;height:8px;"><div style="background:#2563eb;height:8px;border-radius:999px;width:{{ width }}%;font-size:0;">&nbsp;</div></td></tr></table>
+                </td></tr>
+                {% endfor %}
+                {% if not not_pre_tied_rows %}
+                <tr><td colspan="4" style="padding:14px 12px;font-size:14px;color:#6b7280;">No Not Pre-Tied freight uploaded.</td></tr>
+                {% endif %}
+              </table>
+            </td></tr>
+          </table>
+        </td></tr>
+
+        <tr><td style="background:#ffffff;padding:0 24px 24px 24px;border-left:1px solid #e5e7eb;border-right:1px solid #e5e7eb;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;border-spacing:0;background:#ffffff;border:1px solid #e5e7eb;border-radius:16px;overflow:hidden;">
+            <tr>
+              <td style="padding:18px 20px;border-bottom:1px solid #e5e7eb;">
+                <div style="font-size:20px;font-weight:bold;color:#111827;">Top Pre-Tied Impact Areas</div>
+                <div style="font-size:13px;color:#6b7280;margin-top:4px;">Ranked by full case cartons.</div>
+              </td>
+            </tr>
+            <tr><td>
+              <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                <tr style="background:#f9fafb;">
+                  <th align="left" style="padding:10px 12px;font-size:11px;color:#6b7280;text-transform:uppercase;">Area</th>
+                  <th align="right" style="padding:10px 12px;font-size:11px;color:#6b7280;text-transform:uppercase;">Cartons</th>
+                  <th align="right" style="padding:10px 12px;font-size:11px;color:#6b7280;text-transform:uppercase;">Eaches</th>
+                  <th align="right" style="padding:10px 12px;font-size:11px;color:#6b7280;text-transform:uppercase;">Repack</th>
+                </tr>
+                {% for r in pre_tied_rows %}
+                {% set width = ((r.cartons / max_pre_tied_cartons) * 100)|round|int %}
+                <tr>
+                  <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;font-size:14px;font-weight:bold;">{{ r.area }}</td>
+                  <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;font-size:14px;text-align:right;">{{ "{:,}".format(r.cartons) }}</td>
+                  <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;font-size:14px;text-align:right;">{{ "{:,}".format(r.eaches) }}</td>
+                  <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;font-size:14px;text-align:right;">{{ "{:,}".format(r.repack) }}</td>
+                </tr>
+                <tr><td colspan="4" style="padding:0 12px 10px 12px;border-bottom:1px solid #e5e7eb;">
+                  <table width="100%" cellpadding="0" cellspacing="0"><tr><td style="background:#e5e7eb;border-radius:999px;height:8px;"><div style="background:#16a34a;height:8px;border-radius:999px;width:{{ width }}%;font-size:0;">&nbsp;</div></td></tr></table>
+                </td></tr>
+                {% endfor %}
+                {% if not pre_tied_rows %}
+                <tr><td colspan="4" style="padding:14px 12px;font-size:14px;color:#6b7280;">No Pre-Tied freight uploaded.</td></tr>
+                {% endif %}
+              </table>
+            </td></tr>
+          </table>
+        </td></tr>
+
+        <tr>
+          <td style="background:#ffffff;padding:0 24px 24px 24px;border-left:1px solid #e5e7eb;border-right:1px solid #e5e7eb;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;border-spacing:0;background:#f9fafb;border:1px solid #e5e7eb;border-radius:16px;overflow:hidden;">
+              <tr><td style="padding:16px 18px;">
+                <div style="font-size:18px;font-weight:bold;color:#111827;margin-bottom:10px;">Operational Impact Scale</div>
+                <div style="font-size:14px;color:#166534;margin-bottom:6px;"><strong>🟢 Low Impact:</strong> 50 cartons or less</div>
+                <div style="font-size:14px;color:#b45309;margin-bottom:6px;"><strong>🟡 Medium Impact:</strong> 51–100 cartons</div>
+                <div style="font-size:14px;color:#b91c1c;"><strong>🔴 High Impact:</strong> 100+ cartons</div>
+              </td></tr>
+            </table>
+          </td>
+        </tr>
+
+        <tr>
+          <td style="background:#ffffff;padding:0 24px 26px 24px;border-left:1px solid #e5e7eb;border-right:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;border-radius:0 0 18px 18px;">
+            <p style="margin:0;font-size:14px;line-height:1.5;color:#374151;">{{ footer_note }}</p>
+          </td>
+        </tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>

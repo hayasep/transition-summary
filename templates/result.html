@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Generated Transition Email</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f3f4f6; margin:0; padding:20px; }
+    .toolbar { max-width:900px; margin:0 auto 16px auto; display:flex; gap:10px; flex-wrap:wrap; }
+    a, button { background:#111827; color:white; text-decoration:none; border:none; padding:10px 14px; border-radius:10px; font-weight:bold; cursor:pointer; }
+    .preview { max-width:900px; margin:auto; }
+    textarea { width:100%; height:220px; margin-top:20px; font-family:monospace; font-size:12px; border-radius:12px; border:1px solid #d1d5db; padding:12px; box-sizing:border-box; }
+    .tip { max-width:900px; margin:0 auto 16px auto; color:#374151; background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:12px; line-height:1.5; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="/">Generate Another</a>
+    <a href="/download">Download HTML</a>
+    <button onclick="navigator.clipboard.writeText(document.getElementById('htmlcode').value)">Copy Raw HTML</button>
+  </div>
+
+  <div class="tip">
+    Best option: download the HTML, open it in Chrome, press Ctrl+A then Ctrl+C, then paste into Gmail.
+  </div>
+
+  <div class="preview">
+    {{ html|safe }}
+    <textarea id="htmlcode">{{ html }}</textarea>
+  </div>
+</body>
+</html>
