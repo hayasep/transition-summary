@@ -51,17 +51,7 @@
             </tr>
 
             <tr><td style="padding:16px 20px;">
-              {% set trailer_not_pre_tied = namespace(cartons=0) %}
-              {% set trailer_pre_tied = namespace(cartons=0) %}
-              {% for section in t.sections %}
-                {% if section.label == "Not Pre-Tied" %}
-                  {% set trailer_not_pre_tied.cartons = section.cartons %}
-                {% elif section.label == "Pre-Tied" %}
-                  {% set trailer_pre_tied.cartons = section.cartons %}
-                {% endif %}
-              {% endfor %}
-
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-bottom:14px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-bottom:10px;">
                 <tr>
                   <td width="31%" style="padding:10px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;text-align:center;">
                     <div style="font-size:20px;font-weight:bold;color:#1d4ed8;">{{ "{:,}".format(t.cartons) }}</div>
@@ -69,13 +59,25 @@
                   </td>
                   <td width="3%"></td>
                   <td width="31%" style="padding:10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;text-align:center;">
-                    <div style="font-size:20px;font-weight:bold;color:#15803d;">{{ "{:,}".format(trailer_not_pre_tied.cartons) }}</div>
+                    <div style="font-size:20px;font-weight:bold;color:#15803d;">{{ "{:,}".format(t.not_pre_tied_cartons) }}</div>
                     <div style="font-size:11px;color:#166534;font-weight:bold;text-transform:uppercase;">Not Pre-Tied Cartons</div>
                   </td>
                   <td width="3%"></td>
                   <td width="31%" style="padding:10px;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;text-align:center;">
-                    <div style="font-size:20px;font-weight:bold;color:#c2410c;">{{ "{:,}".format(trailer_pre_tied.cartons) }}</div>
+                    <div style="font-size:20px;font-weight:bold;color:#c2410c;">{{ "{:,}".format(t.pre_tied_cartons) }}</div>
                     <div style="font-size:11px;color:#9a3412;font-weight:bold;text-transform:uppercase;">Pre-Tied Cartons</div>
+                  </td>
+                </tr>
+              </table>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-bottom:14px;">
+                <tr>
+                  <td style="padding:10px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;text-align:center;">
+                    <div style="font-size:13px;color:#374151;">
+                      <strong>{{ "{:,}".format(t.pre_tied_cartons) }}</strong> of
+                      <strong>{{ "{:,}".format(t.cartons) }}</strong> cartons are Pre-Tied
+                      <strong>({{ t.pre_tied_percent }}%)</strong>
+                    </div>
                   </td>
                 </tr>
               </table>
@@ -137,9 +139,12 @@
                     <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;font-size:14px;text-align:right;font-weight:bold;">{{ "{:,}".format(r.total_cartons) }}</td>
                   </tr>
                   <tr><td colspan="4" style="padding:0 12px 12px 12px;border-bottom:1px solid #e5e7eb;">
-                    <table width="100%" cellpadding="0" cellspacing="0"><tr><td style="background:#e5e7eb;border-radius:999px;height:10px;">
-                      <div style="background:#111827;height:10px;border-radius:999px;width:{{ width }}%;font-size:0;">&nbsp;</div>
-                    </td></tr></table>
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                    <tr>
+                      <td width="{{ width }}%" bgcolor="#111827" style="background:#111827;font-size:0;line-height:10px;height:10px;">&nbsp;</td>
+                      <td width="{{ 100 - width }}%" bgcolor="#e5e7eb" style="background:#e5e7eb;font-size:0;line-height:10px;height:10px;">&nbsp;</td>
+                    </tr>
+                  </table>
                   </td></tr>
                   {% endfor %}
                 </table>
@@ -173,7 +178,12 @@
                   <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;font-size:14px;text-align:right;">{{ "{:,}".format(r.repack) }}</td>
                 </tr>
                 <tr><td colspan="4" style="padding:0 12px 10px 12px;border-bottom:1px solid #e5e7eb;">
-                  <table width="100%" cellpadding="0" cellspacing="0"><tr><td style="background:#e5e7eb;border-radius:999px;height:8px;"><div style="background:#2563eb;height:8px;border-radius:999px;width:{{ width }}%;font-size:0;">&nbsp;</div></td></tr></table>
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                    <tr>
+                      <td width="{{ width }}%" bgcolor="#2563eb" style="background:#2563eb;font-size:0;line-height:8px;height:8px;">&nbsp;</td>
+                      <td width="{{ 100 - width }}%" bgcolor="#e5e7eb" style="background:#e5e7eb;font-size:0;line-height:8px;height:8px;">&nbsp;</td>
+                    </tr>
+                  </table>
                 </td></tr>
                 {% endfor %}
                 {% if not not_pre_tied_rows %}
@@ -209,7 +219,12 @@
                   <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;font-size:14px;text-align:right;">{{ "{:,}".format(r.repack) }}</td>
                 </tr>
                 <tr><td colspan="4" style="padding:0 12px 10px 12px;border-bottom:1px solid #e5e7eb;">
-                  <table width="100%" cellpadding="0" cellspacing="0"><tr><td style="background:#e5e7eb;border-radius:999px;height:8px;"><div style="background:#16a34a;height:8px;border-radius:999px;width:{{ width }}%;font-size:0;">&nbsp;</div></td></tr></table>
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                    <tr>
+                      <td width="{{ width }}%" bgcolor="#16a34a" style="background:#16a34a;font-size:0;line-height:8px;height:8px;">&nbsp;</td>
+                      <td width="{{ 100 - width }}%" bgcolor="#e5e7eb" style="background:#e5e7eb;font-size:0;line-height:8px;height:8px;">&nbsp;</td>
+                    </tr>
+                  </table>
                 </td></tr>
                 {% endfor %}
                 {% if not pre_tied_rows %}
