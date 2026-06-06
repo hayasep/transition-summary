@@ -269,6 +269,18 @@ def summarize_trailer(date_label, day_label, trailer_type, trailer_number, not_p
     total_eaches = sum(s["eaches"] for s in sections)
     total_repack = sum(s["repack"] for s in sections)
 
+    not_pre_tied_cartons = sum(
+        s["cartons"] for s in sections if s["label"] == "Not Pre-Tied"
+    )
+
+    pre_tied_cartons = sum(
+        s["cartons"] for s in sections if s["label"] == "Pre-Tied"
+    )
+
+    pre_tied_percent = round(
+        (pre_tied_cartons / total_cartons * 100), 1
+    ) if total_cartons > 0 else 0
+
     impact = get_impact(total_cartons)
 
     if not_pre_tied_rows:
@@ -289,6 +301,9 @@ def summarize_trailer(date_label, day_label, trailer_type, trailer_number, not_p
         "cartons": total_cartons,
         "eaches": total_eaches,
         "repack": total_repack,
+        "not_pre_tied_cartons": not_pre_tied_cartons,
+        "pre_tied_cartons": pre_tied_cartons,
+        "pre_tied_percent": pre_tied_percent,
         "sections": sections,
     }
 
